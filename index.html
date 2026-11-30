@@ -22,6 +22,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html" aria-current="page">Home</a>
+      <button id="logout-btn" class="nav-logout" type="button" hidden>Sign Out</button>
     </nav>
   </header>
 
@@ -73,7 +74,25 @@
       </div>
     </section>
   </main>
+  <!-- Institutional Login Overlay -->
+  <dialog id="login-dialog" class="login-dialog" aria-labelledby="login-title">
+    <p class="eyebrow">Campus Verification</p>
+    <h2 id="login-title" class="title">Sign in to FindIT</h2>
+    <hr class="dash">
+    <p class="muted">Enter your institutional email address to access the campus Lost &amp; Found board.</p>
 
+    <form id="login-form" class="login-form" novalidate>
+      <div class="field">
+        <label for="login-email">Institutional Email <span class="req">*</span></label>
+        <input id="login-email" type="email" required placeholder="e.g. 20231234@nbsc.edu.ph">
+        <p id="err-login" class="error" hidden>Please enter a valid institutional email (.edu.ph).</p>
+      </div>
+      <button class="btn btn-primary" type="submit">
+        <span>Continue to Campus Board</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </form>
+  </dialog>
   <script src="script.js"></script>
 </body>
-</html>
+</html> 

@@ -23,18 +23,3 @@ US1:As a college student, I want to search for items and filter the results by c
 US2:As a faculty member, I want to submit a found item report with photos, descriptions, and locations, so that students and faculty can identify their lost belongings.
 
 US3:As a campus user, I want to view item details in a modal dialog without leaving the main page, so that I can inspect the item's description and photos.
-
-### Feature: 
-US1:
-
-US2:
-
-US3:
-
-### Feature:
-US1:
-
-US2:
-
-US3:
-

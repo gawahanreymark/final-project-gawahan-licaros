@@ -444,7 +444,32 @@ dialog h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px;
   .filter select { flex: 1; }
   .dlg-list > div { grid-template-columns: 1fr; gap: 2px; }
 }
+/* ---------- Login Overlay & Nav Sign Out ---------- */
+.login-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 32px 30px;
+}
+.login-dialog::backdrop {
+  background: rgba(31, 36, 33, .55);
+  backdrop-filter: blur(6px);
+}
+.login-dialog .dash { margin: 18px 0; }
+.login-form { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
+.login-form input[type="email"] {
+  width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--paper); border: 1.5px dashed #b9b4a6; border-radius: 12px; padding: 13px 15px;
+}
+.login-form input[type="email"]:focus {
+  outline: none; border-style: solid; border-color: var(--ink); background: #fff;
+}
 
+.nav-logout {
+  font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent); background: none;
+  border: 1px dashed var(--accent); border-radius: 999px; padding: 8px 12px;
+  cursor: pointer; transition: background .2s, color .2s;
+}
+.nav-logout:hover { background: var(--accent); color: var(--paper); border-style: solid; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

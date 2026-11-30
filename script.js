@@ -3,6 +3,62 @@ const CATEGORIES = [
   'Electronics', 'Bags', 'Keys', 'IDs & Cards',
   'Books & Supplies', 'Clothing', 'Bottles & Containers', 'Other'
 ];
+const USER_KEY = 'findit_user';
+const ALLOWED_DOMAIN = '.edu.ph'; // Change to '@nbsc.edu.ph' if you want one specific school only
+
+function getLoggedInUser() {
+  return sessionStorage.getItem(USER_KEY);
+}
+
+// Protect app.html: redirect back to index.html if not logged in
+if (document.getElementById('grid') && !getLoggedInUser()) {
+  window.location.replace('index.html');
+}
+
+// Login Overlay Logic on index.html
+const loginDialog = document.getElementById('login-dialog');
+if (loginDialog) {
+  const loginForm = document.getElementById('login-form');
+  const loginEmail = document.getElementById('login-email');
+  const loginErr = document.getElementById('err-login');
+
+  if (!getLoggedInUser()) {
+    loginDialog.showModal();
+  }
+
+  // Prevent closing the required login modal with Escape key
+  loginDialog.addEventListener('cancel', (e) => e.preventDefault());
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = loginEmail.value.trim().toLowerCase();
+    const isValid = email.includes('@') && email.endsWith(ALLOWED_DOMAIN);
+
+    loginErr.hidden = isValid;
+    if (!isValid) {
+      loginEmail.focus();
+      return;
+    }
+
+    sessionStorage.setItem(USER_KEY, email);
+    loginDialog.close();
+    updateAuthNav();
+    showToast(`Signed in as ${email}`);
+  });
+}
+
+// Sign Out Button
+function updateAuthNav() {
+  const logoutBtn = document.getElementById('logout-btn');
+  if (!logoutBtn) return;
+  const user = getLoggedInUser();
+  logoutBtn.hidden = !user;
+  logoutBtn.onclick = () => {
+    sessionStorage.removeItem(USER_KEY);
+    window.location.href = 'index.html';
+  };
+}
+updateAuthNav();
 
 function getItems() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
