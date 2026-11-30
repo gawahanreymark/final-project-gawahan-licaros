@@ -84,7 +84,7 @@ What I changed or rejected, and why: Rejected the AI's simplified single-column 
 How I tested it: Opened index.html and app.html in the browser across desktop and mobile widths to verify that the 2-column split layouts, Fraunces/DM Mono typography, dashed borders, lost/found status badges, modal backdrop, and responsive breakpoints rendered properly.
 What I learned: CSS selectors must match the exact class names, IDs, and HTML structure (like .home-grid, .report-grid, and .segmented)—if the HTML containers are simplified without updating the CSS or vice versa, multi-column grid layouts break.
 
-## Entry [#]: [Date]
+## Entry 5: Dec. 1 2026
 - **User story:** Campus Access & Institutional Email Login Overlay (Security / Authentication enhancement across index.html, app.html, styles.css, and script.js)
 - **What I asked:** Asked the AI if it was possible to add a login requirement where the homepage stays visible in the background behind a mandatory institutional email overlay, and asked where to place each snippet across my four files.
 - **What the AI suggested:** Suggested either a separate login.html page or a blocking <dialog> modal overlay on index.html using sessionStorage, .edu.ph domain validation, a route guard on app.html, and a Sign Out button in the navbar.
