@@ -6,14 +6,14 @@ A front-end web application that helps students and faculty report, search, and 
 - Unorganized reporting channels make lost-and-found information hard to search and update, while finders struggle to notify the rightful owners.
 
 ## Target Users
-- College students looking to search for and recover their lost personal belongings on campus.
-- Faculty members (and students) looking to report found items and help return them to their owners.
+- College students in NBSC looking to search for and recover their lost personal belongings on campus.
+- Faculty members in NBSC (and students) looking to report found items and help return them to their owners.
 
 ## Solution
 A centralized, mobile-friendly web interface where the campus community can browse reported items, filter by category or status, view item details in a modal, and submit new lost-or-found reports saved in browser LocalStorage.
 
 ## Main Feature
-Users can browse, search, and report lost and found campus items in one organized place.
+Users can login, browse, search, and report lost and found campus items in one organized place.
 
 ## Pages
 - Homepage (`index.html`): Welcomes users, explains how FindIT works, and provides quick navigation to browse or report items.
@@ -25,4 +25,4 @@ Users can browse, search, and report lost and found campus items in one organize
 - Cedric James Licaros – Developer
 
 ## Live Link
-<!-- Add your GitHub Pages link once deployed. -->
+https://gawahanreymark.github.io/final-project-gawahan-licaros/
